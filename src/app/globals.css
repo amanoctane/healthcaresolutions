@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F9F8F6;
+  --color-white: #FFFFFF;
+  --color-light: #F5F3EF;
+  --color-card: #F0EDE8;
+  --color-dark: #1A1A1A;
+  --color-dark-section: #2A2A2A; /* Updated from #2C2C2C */
+
+  --color-brand: #4A7C59;
+  --color-brand-light: #6B9F78;
+  --color-brand-dark: #3A6347;
+
+  --color-bg-cream: #F9F8F6;
+  --color-bg-white: #FFFFFF;
+  --color-bg-light: #F5F3EF;
+  --color-bg-card: #F0EDE8;
+  --color-bg-dark: #1A1A1A;
+  --color-bg-dark-section: #2A2A2A;
+
+  --text-primary: #1E293B; /* slate-800 */
+  --text-secondary: #64748B; /* slate-500 */
+  --text-muted: #94A3B8; /* slate-400 */
+  --text-light: #CBD5E1; /* slate-300 */
+  --text-white: #FFFFFF;
+
+  --border-light: #E8E5E0;
+  --border-medium: #D4D0C8;
+
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Playfair Display", serif;
+
+  --animate-fade-in-up: fade-in-up 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  --animate-float-drift1: floatDrift1 6s ease-in-out infinite 1s;
+  --animate-float-drift2: floatDrift2 7s ease-in-out infinite 1.3s;
+  --animate-float-drift3: floatDrift3 8s ease-in-out infinite 0.9s;
+  --animate-fade-slide-in: fadeSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatDrift1 { 
+  0%,100%{transform:translate(0,0)} 
+  25%{transform:translate(4px,-6px)} 
+  50%{transform:translate(-3px,-10px)} 
+  75%{transform:translate(5px,-4px)} 
+}
+@keyframes floatDrift2 { 
+  0%,100%{transform:translate(0,0)} 
+  25%{transform:translate(-5px,4px)} 
+  50%{transform:translate(3px,8px)} 
+  75%{transform:translate(-4px,3px)} 
+}
+@keyframes floatDrift3 { 
+  0%,100%{transform:translate(0,0)} 
+  20%{transform:translate(6px,3px)} 
+  40%{transform:translate(-2px,-5px)} 
+  60%{transform:translate(4px,-8px)} 
+  80%{transform:translate(-5px,2px)} 
+}
+@keyframes fadeSlideIn { 
+  0%{opacity:0;transform:translateY(16px)} 
+  100%{opacity:1;transform:translateY(0)} 
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg-cream);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Premium Mesh Gradient Background */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: 
+    radial-gradient(at 0% 0%, rgba(74, 124, 89, 0.03) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(107, 159, 120, 0.03) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(74, 124, 89, 0.02) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(183, 201, 232, 0.05) 0px, transparent 50%);
+  pointer-events: none;
+}
+
+/* Spotlight Effect Utility */
+.glass-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+    rgba(255, 255, 255, 0.06),
+    transparent 40%
+  );
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glass-spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Custom utility class to match the data-animate from Hugelife */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
